@@ -30,12 +30,15 @@ jobs:
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
         pip install -e .
 
-    - name: Run tests with pytest
-      run: |
-        # xml report for coverage
-        pytest --cov=. --cov-report=xml
-
-    - name: Upload coverage reports to Codecov
-      uses: codecov/codecov-action@v5
+    - name: Run tests and generate coverage badge
+      uses: smoke-trees/pytest-coverage-badge@v1.0.1
       with:
-        slug: ${{ github.repository }}
+        badge-path: 'coverage.svg'
+
+    - name: Commit badge
+      run: |
+        git config --local user.email "action@github.com"
+        git config --local user.name "GitHub Action"
+        git add coverage.svg
+        git commit -m "Updated coverage badge" || echo "No changes to commit"
+        git push
