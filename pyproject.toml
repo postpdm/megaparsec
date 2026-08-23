@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "megaparsec"
+version = "0.0.1"
+authors = [
+  { name="Y.N", email="yn.coder@gmail.com" },
+]
+description = "megaparsec is a python package for units"
+readme = "README.md"
+requires-python = ">=3.8"
+
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+
+]
+
+[project.urls]
+"Homepage" = "https://github.com/postpdm/megaparsec"
+"Bug Tracker" = "https://github.com/postpdm/megaparsec/issues"
+
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
