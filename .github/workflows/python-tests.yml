@@ -30,34 +30,12 @@ jobs:
         if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
         pip install -e .
 
-    
     - name: Run tests with pytest
       run: |
-        pytest --cov=. --cov-report=term-missing
+        # xml report for coverage
+        pytest --cov=. --cov-report=xml
 
-    - name: Only for Python 3.12 - Create Coverage Badge
-      if: matrix.python-version == '3.12' && github.event_name == 'push'
-      run: |
-        COVERAGE=$(pytest --cov=. | grep TOTAL | awk '{print $NF}' | tr -d '%')
-        echo "TOTAL_COVERAGE=$COVERAGE" >> $GITHUB_ENV
-        
-        if [ "$COVERAGE" -ge 90 ]; then COLOR="brightgreen";
-        elif [ "$COVERAGE" -ge 75 ]; then COLOR="green";
-        elif [ "$COVERAGE" -ge 50 ]; then COLOR="yellow";
-        else COLOR="red"; fi
-        echo "BADGE_COLOR=$COLOR" >> $GITHUB_ENV
-
-    - name: Update Badge JSON
-      if: matrix.python-version == '3.12' && github.event_name == 'push'
-      uses: schneegans/dynamic-badges-action@v1.7.0
+    - name: Upload coverage reports to Codecov
+      uses: codecov/codecov-action@v5
       with:
-        auth: ${{ secrets.GITHUB_TOKEN }}
-        gistID: ''
-        repo: ${{ github.event.repository.name }}
-        owner: ${{ github.repository_owner }}
-        label: coverage
-        message: ${{ env.TOTAL_COVERAGE }}%
-        color: ${{ env.BADGE_COLOR }}
-        namedLogo: pytest
-        branch: badges
-        filename: coverage.json
+        slug: ${{ github.repository }}
